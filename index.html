@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        main {
+            max-width: 700px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #lootList {
+            margin-top: 20px;
+        }
+
+        #totalValue {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Loot System</h1>
+
+        <section>
+            <h2>Add Loot</h2>
+
+            <div class="form-group">
+                <label for="lootName">Loot Name</label>
+                <input type="text" id="lootName" name="lootName">
+            </div>
+
+            <div class="form-group">
+                <label for="lootValue">Loot Value</label>
+                <input type="number" id="lootValue" name="lootValue">
+            </div>
+
+            <button id="addLootButton" type="button">Add Loot</button>
+
+            <p id="message"></p>
+        </section>
+
+        <section>
+            <h2>Loot Collected</h2>
+            <ul id="lootList"></ul>
+        </section>
+
+        <section>
+            <h2>Total</h2>
+            <p id="totalValue">Total Loot Value: 0</p>
+        </section>
+    </main>
+
+    <script type="text/javascript">
+        // Array declared outside the event listener so data stays between button clicks
+const loot = [];
+
+// Get page elements
+const lootNameInput = document.getElementById("lootName");
+const lootValueInput = document.getElementById("lootValue");
+const addLootButton = document.getElementById("addLootButton");
+const messageArea = document.getElementById("message");
+const lootList = document.getElementById("lootList");
+const totalValueDisplay = document.getElementById("totalValue");
+
+// Button click event controls when the program runs
+addLootButton.addEventListener("click", function () {
+    const lootName = lootNameInput.value.trim();
+    const lootValue = Number(lootValueInput.value);
+
+    // Validate empty name
+    if (lootName === "") {
+        messageArea.textContent = "Please enter a loot name.";
+    }
+    // Validate number and value range
+    else if (isNaN(lootValue) || lootValue <= 0) {
+    messageArea.textContent = "Please enter a valid positive loot value.";
+}
+    else {
+        // Create a loot object with name and value
+        const lootItem = {
+            name: lootName,
+            value: lootValue
+        };
+
+        // Store object in the array
+        loot.push(lootItem);
+
+        // Clear form fields after successful add
+        lootNameInput.value = "";
+        lootValueInput.value = "";
+        messageArea.textContent = "Loot item added successfully.";
+
+        // Build the loot list using a loop
+        let lootOutput = "";
+
+        for (let i = 0; i < loot.length; i++) {
+            lootOutput += "<li>[" + (i + 1) + "] " +
+                loot[i].name + " - " +
+                loot[i].value + "</li>";
+        }
+
+        lootList.innerHTML = lootOutput;
+
+        // Calculate total value using a loop
+        let totalValue = 0;
+
+        for (let i = 0; i < loot.length; i++) {
+            totalValue += loot[i].value;
+        }
+
+        totalValueDisplay.textContent = "Total Loot Value: " + totalValue;
+    }
+});
+
+/*
+Debugging Reflection:
+I placed a breakpoint inside the button click event handler.
+Before the loot.push() line runs, the loot array does not contain the new item yet.
+After loot.push() runs, the state changes because the new loot object is added to the array.
+The screen updates after the display loop rebuilds the loot list and the total calculation updates the total value area.
+*/
+    </script>
+</body>
+</html>
